@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3e8">
+  <meta name="description" content="Kingkham & Dhritiman joyfully invite you and your family to celebrate their wedding.">
+  <title>Kingkham & Dhritiman — Reception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="fixed-paper" aria-hidden="true"></div>
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+  <div class="gold-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <main>
+    <!-- Opening screen -->
+    <section class="hero" id="home">
+      <div class="hero-logo-wrap"><img class="hero-logo" src="assets/img/KD_botanical_monogram.png" alt="Kingkham and Dhritiman botanical monogram" onerror="this.hidden=true"></div>
+      <p class="hero-invitation hero-invitation-top">Together with their families,</p>
+      <h1><span class="darleston">Kingkham</span><em>&amp;</em><span class="darleston">Dhritiman</span></h1>
+      <p class="hero-invitation hero-invitation-bottom">joyfully invite you and your family<br class="desktop-break"> to celebrate their wedding</p>
+      <div class="fine-ornament"><span></span><b>✦</b><span></span></div>
+    </section>
+
+    <!-- Welcome note -->
+    <section class="section welcome" id="welcome">
+      <h2>A Little Note<br><em>From US</em></h2>
+      <p class="welcome-copy">Two hearts, one beautiful journey. Your love and blessings have always meant the world to us, and we would be honoured to celebrate this special evening together.</p>
+      <p class="script-note">With Love,<br><span class="darleston">Kingkham</span> <i>&amp;</i> <span class="darleston">Dhritiman</span></p>
+      <div class="short-rule welcome-rule"></div>
+    </section>
+
+    <!-- Scratch-to-reveal -->
+    <section class="section scratch-section" id="surprise">
+      <div class="scratch-wrap">
+        <div class="reveal-card" id="revealCard" aria-live="polite">
+          <div class="reveal-card-inner">
+            <p class="reveal-kicker">YOU ARE WARMLY INVITED</p>
+            <h3>Save the Date</h3>
+            <div class="reveal-flourish">— <span>✦</span> —</div>
+            <div class="reveal-date-line" aria-label="Saturday, January 23, 2027">
+              <span class="date-weekday">Saturday</span>
+              <span class="date-dash" aria-hidden="true"></span>
+              <span class="date-month-day"><span class="date-month">JANUARY</span><strong>23</strong></span>
+              <span class="date-dash" aria-hidden="true"></span>
+              <span class="date-year">2027</span>
+            </div>
+            <p class="reveal-time"><strong>4</strong> <small>PM</small> <span>—</span> <strong>11</strong> <small>PM</small></p>
+          </div>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch the gold card to reveal the invitation"></canvas>
+        <div class="scratch-prompt" id="scratchPrompt" aria-hidden="true">
+          <strong>Scratch Here</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layered photo carousel: replace placeholders with your photos later -->
+    <section class="section gallery-section" id="gallery">
+      <h2>To Us</h2>
+      <div class="short-rule"></div>
+      <div class="gallery-stage" id="galleryStage">
+        <button class="gallery-arrow prev" type="button" aria-label="Previous photograph">‹</button>
+        <div class="photo-card photo-left" data-index="0"><div class="photo-placeholder botanical-one"><span>OUR STORY</span><small>PHOTO 01</small></div></div>
+        <div class="photo-card photo-active" data-index="1"><div class="photo-placeholder botanical-two"><span>TOGETHER</span><small>YOUR PHOTO HERE</small></div></div>
+        <div class="photo-card photo-right" data-index="2"><div class="photo-placeholder botanical-three"><span>THE MOMENTS</span><small>PHOTO 03</small></div></div>
+        <button class="gallery-arrow next" type="button" aria-label="Next photograph">›</button>
+      </div>
+      <div class="gallery-controls"><div class="gallery-dots" id="galleryDots"><button class="active" aria-label="Show photo 1"></button><button aria-label="Show photo 2"></button><button aria-label="Show photo 3"></button></div><small>SWIPE TO EXPLORE</small></div>
+    </section>
+
+    <!-- Venue -->
+    <section class="section venue-section" id="venue">
+      <p class="eyebrow">WHERE TO FIND US</p>
+      <div class="venue-card">
+        <div class="venue-icon">⌖</div>
+        <p class="venue-kicker">OUR RECEPTION VENUE</p>
+        <h3>Long Acres</h3>
+        <p class="venue-subtitle">The Ultimate Event Destination</p>
+        <p class="venue-location">Guwahati, Assam</p>
+        <p class="venue-note">We look forward to welcoming you for an evening of celebration.</p>
+        <a class="directions-button" href="https://maps.app.goo.gl/PqWqXhTwLtbxS9XB7" target="_blank" rel="noopener noreferrer">GET DIRECTIONS <span>↗</span></a>
+      </div>
+    </section>
+
+    <footer class="closing">
+      <div class="closing-flower">✿</div>
+      <p class="eyebrow">WITH WARMTH &amp; GRATITUDE</p>
+      <h2>We can't wait to<br><em>celebrate with you.</em></h2>
+      <p class="closing-names">KINGKHAM &amp; DHRITIMAN</p>
+      <p class="closing-date">23 · 01 · 2027</p>
+      <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
