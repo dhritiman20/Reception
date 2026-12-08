@@ -312,3 +312,12 @@ img, video, canvas, svg {
   object-fit: cover;
   object-position: center;
 }
+
+/* Four-photo carousel: show only the immediate left and right neighbours. */
+.photo-card.photo-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateX(0) scale(.7);
+  filter: none;
+}

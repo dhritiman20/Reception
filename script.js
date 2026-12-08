@@ -182,8 +182,11 @@ document.querySelectorAll('.section').forEach(section => revealObserver.observe(
   function render() {
     cards.forEach((card, index) => {
       const offset = (index - active + cards.length) % cards.length;
-      card.classList.remove('photo-left', 'photo-active', 'photo-right');
-      card.classList.add(offset === 0 ? 'photo-active' : offset === 1 ? 'photo-right' : 'photo-left');
+      card.classList.remove('photo-left', 'photo-active', 'photo-right', 'photo-hidden');
+      if (offset === 0) card.classList.add('photo-active');
+      else if (offset === 1) card.classList.add('photo-right');
+      else if (offset === cards.length - 1) card.classList.add('photo-left');
+      else card.classList.add('photo-hidden');
     });
     dots.forEach((dot, index) => dot.classList.toggle('active', index === active));
   }
