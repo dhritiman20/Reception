@@ -241,13 +241,47 @@ document.querySelectorAll('.section').forEach(section => revealObserver.observe(
   music.addEventListener('pause', syncControl);
   music.addEventListener('ended', syncControl);
 
-  // Attempt immediately when the invitation loads. If the browser blocks it,
-  // the visible control lets the visitor start playback with one tap.
+  // Attempt immediately when the invitation loads. Some mobile browsers block
+  // audible autoplay; in that case, start on the visitor's first interaction
+  // anywhere on the page (not only when the music button is pressed).
+  function tryStartMusic() {
+    if (!music.paused) return;
+    const startAttempt = music.play();
+    if (startAttempt && typeof startAttempt.then === 'function') {
+      startAttempt.then(() => {
+        syncControl();
+        removeStartListeners();
+      }).catch(syncControl);
+    } else {
+      syncControl();
+      if (!music.paused) removeStartListeners();
+    }
+  }
+
+  function removeStartListeners() {
+    document.removeEventListener('pointerdown', tryStartMusic, true);
+    document.removeEventListener('touchstart', tryStartMusic, true);
+    document.removeEventListener('keydown', tryStartMusic, true);
+  }
+
   const startAttempt = music.play();
   if (startAttempt && typeof startAttempt.then === 'function') {
-    startAttempt.then(syncControl).catch(syncControl);
+    startAttempt.then(() => {
+      syncControl();
+      removeStartListeners();
+    }).catch(() => {
+      syncControl();
+      document.addEventListener('pointerdown', tryStartMusic, true);
+      document.addEventListener('touchstart', tryStartMusic, true);
+      document.addEventListener('keydown', tryStartMusic, true);
+    });
   } else {
     syncControl();
+    if (music.paused) {
+      document.addEventListener('pointerdown', tryStartMusic, true);
+      document.addEventListener('touchstart', tryStartMusic, true);
+      document.addEventListener('keydown', tryStartMusic, true);
+    }
   }
 
   toggle.addEventListener('click', () => {
