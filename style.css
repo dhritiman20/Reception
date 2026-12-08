@@ -234,7 +234,7 @@ main{position:relative;z-index:2}
 /* Version 10 — fine horizontal optical correction for the KD monogram.
    Keep all invitation wording and layout unchanged. */
 .hero-logo-wrap .hero-logo{
-  transform:none!important;
+  transform:translateX(10px)!important;
 }
 
 
