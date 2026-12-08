@@ -275,3 +275,26 @@ main{position:relative;z-index:2}
     bottom: max(15px, env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* MOBILE SCROLL FIX — prevent horizontal page movement; preserve vertical scrolling. */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+@supports (overflow: clip) {
+  html, body {
+    overflow-x: clip;
+  }
+}
+img, video, canvas, svg {
+  max-width: 100%;
+}
