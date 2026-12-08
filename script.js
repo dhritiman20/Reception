@@ -221,13 +221,15 @@ document.querySelectorAll('.section').forEach(section => revealObserver.observe(
 })();
 
 
-/* Reception background music: attempt autoplay on load, with a persistent play/pause control.
-   Mobile browsers may block audible autoplay until the visitor interacts with the page. */
+/* Reception opening interaction and background music. Audio starts directly from the tap. */
 (() => {
+  const intro = document.getElementById('intro-screen');
+  const openButton = document.getElementById('open-invitation');
   const music = document.getElementById('reception-music');
   const toggle = document.getElementById('music-toggle');
-  if (!music || !toggle) return;
+  if (!intro || !openButton || !music || !toggle) return;
   const icon = toggle.querySelector('.music-toggle-icon');
+  let opened = false;
 
   function syncControl() {
     const playing = !music.paused && !music.ended;
@@ -241,55 +243,26 @@ document.querySelectorAll('.section').forEach(section => revealObserver.observe(
   music.addEventListener('pause', syncControl);
   music.addEventListener('ended', syncControl);
 
-  // Attempt immediately when the invitation loads. Some mobile browsers block
-  // audible autoplay; in that case, start on the visitor's first interaction
-  // anywhere on the page (not only when the music button is pressed).
-  function tryStartMusic() {
-    if (!music.paused) return;
-    const startAttempt = music.play();
-    if (startAttempt && typeof startAttempt.then === 'function') {
-      startAttempt.then(() => {
-        syncControl();
-        removeStartListeners();
-      }).catch(syncControl);
-    } else {
-      syncControl();
-      if (!music.paused) removeStartListeners();
-    }
-  }
+  openButton.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    // Calling play() inside this click handler satisfies mobile browser gesture rules.
+    const playAttempt = music.play();
+    if (playAttempt && typeof playAttempt.then === 'function') playAttempt.then(syncControl).catch(syncControl);
+    else syncControl();
 
-  function removeStartListeners() {
-    document.removeEventListener('pointerdown', tryStartMusic, true);
-    document.removeEventListener('touchstart', tryStartMusic, true);
-    document.removeEventListener('keydown', tryStartMusic, true);
-  }
-
-  const startAttempt = music.play();
-  if (startAttempt && typeof startAttempt.then === 'function') {
-    startAttempt.then(() => {
+    intro.classList.add('is-opening');
+    openButton.disabled = true;
+    window.setTimeout(() => {
+      intro.hidden = true;
+      document.body.classList.remove('intro-locked');
+      document.body.classList.add('main-invite-open');
       syncControl();
-      removeStartListeners();
-    }).catch(() => {
-      syncControl();
-      document.addEventListener('pointerdown', tryStartMusic, true);
-      document.addEventListener('touchstart', tryStartMusic, true);
-      document.addEventListener('keydown', tryStartMusic, true);
-    });
-  } else {
-    syncControl();
-    if (music.paused) {
-      document.addEventListener('pointerdown', tryStartMusic, true);
-      document.addEventListener('touchstart', tryStartMusic, true);
-      document.addEventListener('keydown', tryStartMusic, true);
-    }
-  }
+    }, 1180);
+  });
 
   toggle.addEventListener('click', () => {
-    if (music.paused) {
-      music.play().then(syncControl).catch(syncControl);
-    } else {
-      music.pause();
-      syncControl();
-    }
+    if (music.paused) music.play().then(syncControl).catch(syncControl);
+    else { music.pause(); syncControl(); }
   });
 })();
