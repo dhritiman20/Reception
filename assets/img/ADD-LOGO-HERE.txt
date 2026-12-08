@@ -1,0 +1,1 @@
+Place the previously selected KD botanical monogram image in this folder and name it KD_botanical_monogram.png. The opening section is already wired to display it above “Together with their families,”.
