@@ -321,3 +321,18 @@ img, video, canvas, svg {
   transform: translateX(0) scale(.7);
   filter: none;
 }
+
+
+/* MOBILE GALLERY — make the currently selected photograph more prominent. */
+@media (max-width: 700px) {
+  .photo-card.photo-active {
+    transform: translateX(0) scale(1.08);
+    z-index: 4;
+  }
+  .photo-card.photo-left {
+    transform: translateX(-48%) scale(.70) rotate(-5deg);
+  }
+  .photo-card.photo-right {
+    transform: translateX(48%) scale(.70) rotate(5deg);
+  }
+}
