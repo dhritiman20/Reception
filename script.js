@@ -219,3 +219,43 @@ document.querySelectorAll('.section').forEach(section => revealObserver.observe(
   function frame(){ctx.clearRect(0,0,width,height);for(const p of petals){p.phase+=p.swayRate;p.y+=p.fall;p.x+=p.drift+Math.sin(p.phase)*p.sway;p.angle+=p.spin;drawPetal(p);if(p.y>height+24||p.x<-35||p.x>width+35)Object.assign(p,makePetal(false));}raf=requestAnimationFrame(frame);}
   resize();for(let i=0;i<count;i++)petals.push(makePetal(true));window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!raf)raf=requestAnimationFrame(frame)});frame();
 })();
+
+
+/* Reception background music: attempt autoplay on load, with a persistent play/pause control.
+   Mobile browsers may block audible autoplay until the visitor interacts with the page. */
+(() => {
+  const music = document.getElementById('reception-music');
+  const toggle = document.getElementById('music-toggle');
+  if (!music || !toggle) return;
+  const icon = toggle.querySelector('.music-toggle-icon');
+
+  function syncControl() {
+    const playing = !music.paused && !music.ended;
+    if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
+    toggle.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+    toggle.setAttribute('aria-pressed', String(playing));
+  }
+
+  music.volume = 1.0;
+  music.addEventListener('play', syncControl);
+  music.addEventListener('pause', syncControl);
+  music.addEventListener('ended', syncControl);
+
+  // Attempt immediately when the invitation loads. If the browser blocks it,
+  // the visible control lets the visitor start playback with one tap.
+  const startAttempt = music.play();
+  if (startAttempt && typeof startAttempt.then === 'function') {
+    startAttempt.then(syncControl).catch(syncControl);
+  } else {
+    syncControl();
+  }
+
+  toggle.addEventListener('click', () => {
+    if (music.paused) {
+      music.play().then(syncControl).catch(syncControl);
+    } else {
+      music.pause();
+      syncControl();
+    }
+  });
+})();

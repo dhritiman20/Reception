@@ -236,3 +236,42 @@ main{position:relative;z-index:2}
 .hero-logo-wrap .hero-logo{
   transform:translateX(22px)!important;
 }
+
+
+/* Reception music control — matched to the existing wedding invitation. */
+.music-toggle {
+  position: fixed !important;
+  right: max(20px, env(safe-area-inset-right)) !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+  z-index: 11000 !important;
+  width: 54px !important;
+  height: 54px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border: 1px solid rgba(84, 32, 95, .32) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 248, 255, .94) !important;
+  color: #54205f !important;
+  box-shadow: 0 5px 18px rgba(67, 34, 77, .20) !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(8px);
+}
+.music-toggle:hover { transform: translateY(-2px); }
+.music-toggle:focus-visible {
+  outline: 2px solid #54205f !important;
+  outline-offset: 4px !important;
+}
+.music-toggle-icon {
+  font: 500 22px/1 "Karla", sans-serif !important;
+  letter-spacing: -2px;
+}
+@media (max-width: 600px) {
+  .music-toggle {
+    width: 48px !important;
+    height: 48px !important;
+    right: max(15px, env(safe-area-inset-right)) !important;
+    bottom: max(15px, env(safe-area-inset-bottom)) !important;
+  }
+}

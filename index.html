@@ -94,6 +94,15 @@
       <a href="#home" class="back-top">BACK TO TOP ↑</a>
     </footer>
   </main>
+
+  <!-- Reception background music: attempt playback as soon as the invitation loads. -->
+  <audio id="reception-music" autoplay loop preload="auto">
+    <source src="assets/audio/reception-music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="music-toggle" type="button"
+          aria-label="Play background music" aria-pressed="false">
+    <span class="music-toggle-icon" aria-hidden="true">▶</span>
+  </button>
   <script src="script.js"></script>
 </body>
 </html>
