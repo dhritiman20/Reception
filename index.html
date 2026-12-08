@@ -11,17 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="intro-locked">
-  <!-- Static reception-card opening screen. The original monogram asset is reused unchanged. -->
-  <section class="intro-screen" id="intro-screen" aria-label="Open reception invitation">
-    <div class="intro-door intro-door-left" aria-hidden="true"></div>
-    <div class="intro-door intro-door-right" aria-hidden="true"></div>
-    <button class="intro-open-button" id="open-invitation" type="button" aria-label="Tap to open the reception invitation">
-      <img class="intro-logo" src="assets/img/KD_botanical_monogram.png" alt="KD botanical monogram">
-      <span class="intro-divider" aria-hidden="true"><i></i><b>✦</b><i></i></span>
-      <span class="intro-tap-hint">TAP TO OPEN</span>
-    </button>
-  </section>
+<body>
   <div class="fixed-paper" aria-hidden="true"></div>
   <canvas id="petalCanvas" aria-hidden="true"></canvas>
   <div class="gold-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -106,7 +96,7 @@
   </main>
 
   <!-- Reception background music: attempt playback as soon as the invitation loads. -->
-  <audio id="reception-music" loop preload="auto">
+  <audio id="reception-music" autoplay loop preload="auto">
     <source src="assets/audio/reception-music.mp3" type="audio/mpeg">
   </audio>
   <button class="music-toggle" id="music-toggle" type="button"
