@@ -220,7 +220,7 @@ document.querySelectorAll('.section').forEach(section => revealObserver.observe(
   function makePetal(randomY=false){return{x:rand(-20,width+20),y:randomY?rand(-20,height+20):rand(-100,-20),size:rand(5.5,10.5),fall:rand(.34,.62),drift:rand(-.30,.30),sway:rand(.14,.38),swayRate:rand(.006,.014),phase:rand(0,Math.PI*2),angle:rand(0,Math.PI*2),spin:rand(-.012,.012),alpha:rand(.30,.58),tone:rand(0,1)}}
   function drawPetal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=p.alpha;const g=ctx.createLinearGradient(-p.size,-p.size,p.size,p.size);g.addColorStop(0,p.tone>.5?'#eee3f5':'#e4d8ef');g.addColorStop(.55,'#cbb8df');g.addColorStop(1,'#aa94c7');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,p.size*.62,p.size*1.12,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(255,250,255,.38)';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(0,-p.size*.75);ctx.quadraticCurveTo(p.size*.12,0,0,p.size*.78);ctx.stroke();ctx.restore();}
   function frame(){ctx.clearRect(0,0,width,height);for(const p of petals){p.phase+=p.swayRate;p.y+=p.fall;p.x+=p.drift+Math.sin(p.phase)*p.sway;p.angle+=p.spin;drawPetal(p);if(p.y>height+24||p.x<-35||p.x>width+35)Object.assign(p,makePetal(false));}raf=requestAnimationFrame(frame);}
-  resize();for(let i=0;i<count;i++)petals.push(makePetal(true));window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!raf)raf=requestAnimationFrame(frame)});frame();
+  resize();for(let i=0;i<count;i++)petals.push(makePetal(true));window.addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf){frame();}});frame();
 })();
 
 
